@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- The frame's own Wi-Fi for the phone page. On Android 8.1 startLocalOnlyHotspot needs location. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Only to open a listening socket on that Wi-Fi. The app never calls out. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Settings screen: the floating "Back to the calendar" button over Android's own Settings. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- The watcher (watch/WatchService) starts at boot. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:name=".App"
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:supportsRtl="false"
+        android:theme="@style/PamCal">
+
+        <!-- The Home app. It can be chosen as Home; Frameo stays installed until the owner says.
+             Start it by hand with: adb -s <serial> shell su -c "am start -a android.intent.action.MAIN -c android.intent.category.HOME -p com.pamcal"
+             (an am start -n from the shell is not taken as a Home start and can build a second calendar)
+             Rotation follows the "How it hangs" setting (Automatic: all four ways up), set in code.
+             It is PamCal's one activity. It keeps itself through a turn instead of being made again
+             (configChanges), so nothing open or typed is lost; each view lays out from its size. -->
+        <activity
+            android:name=".ui.HomeActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:stateNotNeeded="true"
+            android:screenOrientation="fullSensor"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation"
+            android:windowSoftInputMode="adjustNothing|stateHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Use my phone, Settings, Set the date and the welcome are pop-overs inside HomeActivity's
+             own window (ui/Layers): on this frame every switch between two windows flashed the glass
+             black (docs/display-flash.md). -->
+        <service android:name=".settings.OverlayService" android:exported="false" />
+
+        <!-- The watcher: its own small process, started at boot and by the app. It brings the
+             calendar back if it is not in front or its main thread stops answering (docs/crash-recovery.md,
+             "Coming back after a crash"). -->
+        <service android:name=".watch.WatchService" android:process=":watch" android:exported="false" />
+        <receiver android:name=".watch.BootReceiver" android:process=":watch" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

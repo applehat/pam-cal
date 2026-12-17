@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#2c4a2b">
+<title>PamCal</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="top" id="top">
+  <div class="ptop">
+    <div class="inner">
+      <div class="brandline">
+        <img class="logo" src="logo.png" width="34" height="34" alt="">
+        <span class="bname">PamCal on the wall</span>
+        <button type="button" class="todaybtn" id="todaybtn" hidden>Back to today</button>
+      </div>
+      <div class="mrow">
+        <button type="button" class="pbtn" id="prev" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <h1 id="title">&nbsp;</h1>
+        <button type="button" class="pbtn" id="next" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="notice" id="notice" role="alert" hidden>
+    <div class="inner">
+      <span id="noticetext"></span>
+      <button type="button" class="again" id="again">Try again</button>
+    </div>
+  </div>
+</div>
+<main class="plist" id="list" aria-live="polite">
+  <div class="loading" id="loading">Opening the calendar&hellip;</div>
+</main>
+<noscript><p class="loading">This page needs JavaScript. Turn it on in your browser settings.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>

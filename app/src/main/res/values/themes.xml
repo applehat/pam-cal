@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paper behind everything from the first frame, so no white flash at start.
+         Keep the color in step with Tokens.Color.PAPER. -->
+    <style name="PamCal" parent="android:Theme.Material.Light.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:colorBackground">@color/paper</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+    <color name="paper">#FFF9EC</color>
+</resources>
